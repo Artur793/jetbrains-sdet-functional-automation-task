@@ -17,7 +17,6 @@ repositories {
 dependencies {
     val starterVersion = "252.28539.54"
 
-    testImplementation(kotlin("test"))
     testImplementation(platform("org.junit:junit-bom:5.12.2"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -29,10 +28,6 @@ dependencies {
     testImplementation("com.jetbrains.intellij.driver:driver-client:$starterVersion")
     testImplementation("com.jetbrains.intellij.driver:driver-sdk:$starterVersion")
     testImplementation("com.jetbrains.intellij.driver:driver-model:$starterVersion")
-
-    testImplementation("org.kodein.di:kodein-di-jvm:7.20.2")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.1")
-    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.16.0")
 }
 
 kotlin {
