@@ -1,9 +1,9 @@
-import com.intellij.driver.sdk.invokeAction
 import com.intellij.driver.sdk.ui.components.UiComponent.Companion.waitFound
 import com.intellij.driver.sdk.ui.components.common.ideFrame
 import com.intellij.driver.sdk.ui.components.elements.checkBox
 import com.intellij.driver.sdk.ui.components.elements.waitSelected
 import com.intellij.driver.sdk.ui.components.settings.settingsDialog
+import com.intellij.driver.sdk.waitFor
 import com.intellij.driver.sdk.waitForIndicators
 import com.intellij.ide.starter.driver.engine.runIdeWithDriver
 import com.intellij.ide.starter.models.IdeInfo
@@ -13,6 +13,7 @@ import com.intellij.ide.starter.runner.Starter
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 class ChangelistsSettingsTest {
     @Test
@@ -30,16 +31,14 @@ class ChangelistsSettingsTest {
         ).runIdeWithDriver().useDriverAndCloseIde {
             waitForIndicators(5.minutes)
 
-            invokeAction("ShowSettings")
-
             ideFrame {
-                settingsDialog {
-                    openTreeSettingsSection(
-                        "Version Control",
-                        "Changelists",
-                        fullMatch = false,
-                    )
+                if (isMinimized()) {
+                    unminimize()
+                }
+                toFront()
+                openSettingsDialog()
 
+                settingsDialog {
                     val settingsContent = content()
                     val createChangelistsAutomatically = settingsContent.checkBox {
                         and(
@@ -50,6 +49,18 @@ class ChangelistsSettingsTest {
                                 byText("Create changelists automatically"),
                             ),
                         )
+                    }
+
+                    waitFor("Changelists settings page is opened", timeout = 30.seconds) {
+                        runCatching {
+                            openTreeSettingsSection(
+                                "Version Control",
+                                "Changelists",
+                                fullMatch = false,
+                            )
+                            createChangelistsAutomatically.waitFound(2.seconds)
+                            true
+                        }.getOrDefault(false)
                     }
 
                     createChangelistsAutomatically.waitFound()
