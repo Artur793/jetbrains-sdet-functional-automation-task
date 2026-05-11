@@ -17,6 +17,7 @@ class IdeLaunchSmokeTest {
                 GitHubProject.fromGithub(
                     branchName = "master",
                     repoRelativeUrl = "jitpack/gradle-simple",
+                    commitHash = "abbeb794eb3ae7d9926f5bd7de58477abcbaa906",
                 ),
             ).useRelease("2025.2.6.2"),
         ).runIdeWithDriver().useDriverAndCloseIde {
